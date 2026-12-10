@@ -1,0 +1,79 @@
+name: Build and publish lab prerelease
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-lab.yml'
+      - 'release-manifest.json'
+permissions:
+  contents: read
+concurrency:
+  group: spectator-lab-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Validate laboratory channel
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          m=json.loads(Path('release-manifest.json').read_text())
+          assert m['channel']=='lab' and m['productionReady'] is False and m['autoInstall'] is False
+          assert re.fullmatch(r'\d+\.\d+\.\d+-lab', m['version'])
+          PY
+      - name: Compile and run tests
+        run: |
+          mkdir -p build/test
+          javac -encoding UTF-8 -d build/test src/Spectator.java src/Diagnostics.java tests/SpectatorTest.java tests/ObserverTransportTest.java
+          java -cp build/test evercore.spectator.SpectatorTest build/logic-fixture
+          java -cp build/test evercore.spectator.ObserverTransportTest build/transport-fixture
+      - name: Package laboratory assets
+        run: |
+          mkdir -p build/core dist
+          javac -encoding UTF-8 -d build/core src/Spectator.java src/Diagnostics.java
+          version=$(python3 -c 'import json; print(json.load(open("release-manifest.json"))["version"])')
+          jar --create --file "dist/EVERCORE-Spectator-$version-core-lab.jar" --main-class evercore.spectator.Diagnostics -C build/core .
+          python3 - <<'PY'
+          import json, hashlib, subprocess, zipfile
+          from pathlib import Path
+          m=json.loads(Path('release-manifest.json').read_text())
+          v=m['version']; out=Path('dist')
+          files=[Path(s.decode()) for s in subprocess.check_output(['git','ls-files','-z']).split(b'\0') if s]
+          roots={'src','tests','agent','agent-tests','world','world-tests','workshop'}
+          top={'README.md','RELEASE-NOTES.md','.gitignore'}
+          source=[p for p in files if p.parts[0] in roots or p.as_posix() in top or p.as_posix()=='.github/workflows/ci.yml']
+          assert all(p.is_file() and not p.is_symlink() for p in source)
+          with zipfile.ZipFile(out/f'EVERCORE-Spectator-{v}-source.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for p in source:z.write(p,p.as_posix())
+          with zipfile.ZipFile(out/f'EVERCORE-Spectator-{v}-workshop.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for p in source:
+                  if p.parts[0]=='workshop':z.write(p,p.relative_to('workshop').as_posix())
+          assets=[{'file':p.name,'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.iterdir()) if p.is_file()]
+          manifest={'schema':1,'version':v,'channel':'lab','minGameVersion':m['minGameVersion'],'productionReady':False,'autoInstall':False,'steamWorkshopPublished':False,'nativeCamera':'not_implemented','assets':assets}
+          (out/'release-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          PY
+      - name: Publish prerelease only after tests pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("release-manifest.json"))["version"])')
+          tag="v$version"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 0
+          fi
+          gh release create "$tag" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "EVERCORE Spectator $version" --notes-file RELEASE-NOTES.md --prerelease --latest=false
