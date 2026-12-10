@@ -1,7 +1,5 @@
-# v0.6.0-lab
+# v0.6.1-lab
 
-- Separate Java engine architecture inspired by PZO, independently implemented. Server entrypoint booted the real B42 lab server; loopback verified, process stopped. Client linkage verified, no rendering.
-- Direct downloadable diagnostic JAR in downloads/ (not a GitHub Release). No automatic execution or installation.
-- Steam Workshop UI independent of ZombieBuddy; actual button and clipboard fallback.
-- 15 menu lifecycle fixture checks and three Lua compiler checks. Actual visual game interaction pending.
-- Native spectator not implemented. Do not deploy in production.
+- Added singleplayer debug-only local self-camera test. Ctrl+Shift+F8 or context menu. Existing player remains alive and physically present. Uses Viewpoint's public mode APIs if available; restores movement and requests original camera on exit.
+- 168-hour timer is a preview, not persisted; no networking or true bodyless spectator. No full multiplayer parity. Native rendering not tested.
+- 19 fixture checks and four Lua compiler checks passed. Engine artifact unchanged at 0.6.0-lab. No auto-install or production deployment.

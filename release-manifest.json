@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.6.0-lab",
+  "version": "0.6.1-lab",
   "channel": "lab",
   "productionReady": false,
   "autoInstall": false,
@@ -20,7 +20,10 @@
     "loopbackOnly": true,
     "clientClassLinkage": 5,
     "menuLifecycle": 15,
-    "luaCompile": 3,
-    "nativeCamera": "not_implemented"
-  }
+    "luaCompile": 4,
+    "nativeCamera": "not_implemented",
+    "debugSelfFixture": 19,
+    "debugLiveRender": "not_tested"
+  },
+  "engineVersion": "0.6.0-lab"
 }

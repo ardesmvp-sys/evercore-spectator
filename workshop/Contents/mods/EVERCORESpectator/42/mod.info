@@ -1,9 +1,9 @@
 name=EVERCORE Spectator [Development Preview]
 id=EVERCORESpectator
-modversion=0.6.0-lab
+modversion=0.6.1-lab
 versionMin=42.20
 poster=poster.png
 icon=icon.png
 url=https://github.com/ardesmvp-sys/evercore-spectator
-description=Separate Java Engine diagnostic build: https://github.com/ardesmvp-sys/evercore-spectator/raw/refs/heads/main/downloads/EVERCORE-SpectatorEngine-0.6.0-lab.jar . Native spectator gameplay is not available yet.
+description=Singleplayer debug camera preview: Ctrl+Shift+F8. Separate Java Engine 0.6.0-lab. Native multiplayer spectator gameplay is not available yet.
 author=EVERCORE
