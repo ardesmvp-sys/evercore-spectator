@@ -1,0 +1,8 @@
+name=EVERCORE Spectator [Development Preview]
+id=EVERCORESpectator
+modversion=0.4.0-lab
+versionMin=42.20
+poster=poster.png
+icon=icon.png
+description=Development preview. UI component only; native spectator networking and rendering are not yet available. No live gameplay changes.
+author=EVERCORE

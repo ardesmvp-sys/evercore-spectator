@@ -1,0 +1,10 @@
+build/
+tools/
+server-lab/
+*.jar
+*.class
+*.log
+*.bin
+.env
+*.key
+*.dpapi
