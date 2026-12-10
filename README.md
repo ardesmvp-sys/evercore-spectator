@@ -1,15 +1,16 @@
 # EVERCORE Spectator — Development Preview
 
-Independent spectator module for Project Zomboid Build 42, developed for the EVERCORE ecosystem. This is a laboratory release (0.4.0-lab), **not a playable spectator mod**.
+Version 0.5.0-lab. Independent optional module for Project Zomboid Build 42. **Not a playable spectator mod yet.**
 
 ## Implemented
-Server-side one-life state model, seven-day cooldown, allowed target selection, administrator exclusion, isolated Java-agent instrumentation tests, world snapshot model, optional Viewpoint mode adapter and an inert Lua interface component.
+Server-side one-life state model (168 hours), target selection excluding administrators, separate authorized admin-observation sessions that do not mutate a life, world snapshot model, optional Viewpoint mode API adapter, isolated instrumentation diagnostics, and Lua main-menu installation notice.
 
-## Not implemented yet
-Native bodyless multiplayer connection, independent chunk streaming, live camera rendering (isometric and Viewpoint), actual server permission integration. Do not deploy to a production game/server. No hidden physical character, no free camera, no administrative privileges.
+The Workshop preview includes a small Java bootstrap for ZombieBuddy. It never executes a downloaded JAR. Runtime staging requires an exact SHA-256 digest embedded in a reviewed build; this version has no pinned live runtime and refuses downloads. The normal ZombieBuddy approval process remains unchanged. The UI can open the project's Releases page.
 
-## Tests
-Run the standalone Java core tests with JDK 17 or newer. The game and Viewpoint integration checks require locally installed, compatible archives; they are not redistributed. The source does not include player data, server saves, credentials or proprietary game assets. Test identifiers are synthetic.
+## Remaining
+Actual native bodyless multiplayer connection, independent chunk streaming, native isometric and Viewpoint rendering, authoritative permission integration, administrator UI switching in-game, and full multiplayer testing. Do not deploy to a production game or server. No ghost fallback, no free camera, no additional admin rights.
 
-## Updates
-Steam Workshop will distribute the Lua mod after publication. GitHub Releases will hold versioned Java components and SHA-256 manifests. Lab releases require explicit manual installation in a separate test environment. No automatic executable updates until authenticity/signature and compatibility verification are implemented.
+## Tests and updates
+Run standalone Java core tests with JDK 17+. Game and Viewpoint integration checks require locally installed archives, not redistributed here. All fixture identities are synthetic. Test builds are disabled for automatic installation. No runtime release is ready. Steam Workshop package is private/unpublished until acceptance testing.
+
+No player data, credentials, server saves, original game binaries or third-party Viewpoint binaries included.

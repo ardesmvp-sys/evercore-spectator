@@ -1,27 +1,30 @@
 {
   "schema": 1,
-  "version": "0.4.0-lab",
+  "version": "0.5.0-lab",
   "channel": "lab",
   "minGameVersion": "42.20",
   "productionReady": false,
   "autoInstall": false,
+  "publicationAllowed": false,
   "steamWorkshopPublished": false,
   "githubReleasePublished": false,
   "assets": [
     {
-      "file": "EVERCORE-Spectator-0.4.0-lab-source.zip",
-      "size": 68981,
-      "sha256": "df6c7e23cae821c45eeb0ab8b8f87730085a18ffedf82f2b9f606063fc9b1c68"
+      "file": "EVERCORE-Spectator-0.5.0-lab-source.zip",
+      "size": 74801,
+      "sha256": "4835f16c7e7780aa9c9abbc97e631d9c333c3210b03b4426c3d7b8e09ad4c501"
     },
     {
-      "file": "EVERCORE-Spectator-0.4.0-lab-workshop.zip",
-      "size": 41824,
-      "sha256": "b529c713b6529e236e1660e1b60e9b11b482af9216b86fd19c968766765dd574"
+      "file": "EVERCORE-Spectator-0.5.0-lab-workshop.zip",
+      "size": 48839,
+      "sha256": "7b707b3571a3b13177edeb3fde2851d150921c8cd05c911adb998d92df9363b6"
     }
   ],
   "verification": {
-    "luaCompile": 2,
-    "luaState": 12,
+    "admin": 8,
+    "installer": 9,
+    "regression": 99,
+    "luaCompile": 3,
     "nativeCamera": "not_implemented"
   }
 }

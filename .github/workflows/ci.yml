@@ -14,8 +14,11 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Compile isolated core
-        run: javac -encoding UTF-8 -d build src/Spectator.java src/Diagnostics.java tests/SpectatorTest.java tests/ObserverTransportTest.java
+        run: javac -encoding UTF-8 -d build src/Spectator.java src/Diagnostics.java tests/SpectatorTest.java tests/ObserverTransportTest.java tests/AdminObserverTest.java
       - name: Core tests
         run: java -cp build evercore.spectator.SpectatorTest build/logic-fixture
       - name: Loopback protocol tests
         run: java -cp build evercore.spectator.ObserverTransportTest build/transport-fixture
+
+      - name: Admin observer tests
+        run: java -cp build evercore.spectator.AdminObserverTest build/admin-fixture

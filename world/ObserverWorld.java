@@ -22,7 +22,8 @@ public final class ObserverWorld {
  private Perspective perspective=Perspective.ISOMETRIC;
  private long sequence;
  private Snapshot current;
- public ObserverWorld(Spectator rules,Admission a,long now){camera=new ObserverCamera(rules,a,now);}
+ public ObserverWorld(Spectator rules,Admission a,long now){this(rules,a,now,false);}
+ public ObserverWorld(Spectator rules,Admission a,long now,boolean adminMode){camera=new ObserverCamera(rules,a,now,adminMode);}
  public void setPerspective(Perspective p){perspective=Objects.requireNonNull(p);current=null;}
  public void select(Admission a,long now,UUID life,List<Scene> scenes){current=null;camera.select(a,now,life,scenes);}
  public void next(Admission a,long now,int direction,List<Scene> scenes){current=null;camera.next(a,now,direction,scenes);}

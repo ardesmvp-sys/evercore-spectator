@@ -14,7 +14,9 @@ public final class Spectator {
         }
     }
     // Inputs from trusted server adapters only. This class is not a network authentication service.
-    public record Admission(Identity identity, boolean verified, boolean allowed) {}
+    public record Admission(Identity identity, boolean verified, boolean allowed, boolean administrator) {
+        public Admission(Identity identity,boolean verified,boolean allowed){this(identity,verified,allowed,false);}
+    }
     // Role must be resolved from authoritative server/project permissions, never from client flags.
     public enum TargetRole { PLAYER, ADMIN, UNKNOWN }
     public record Target(UUID project, UUID season, UUID account, UUID life, String name,
@@ -23,7 +25,7 @@ public final class Spectator {
     public record View(UUID life, String name) {}
     private enum Phase { RESERVED, LIVING, DEAD }
     private record Life(Identity identity, UUID id, Phase phase, long deadline) {}
-    private record Session(Identity identity, UUID selectedLife) {}
+    private record Session(Identity identity, UUID selectedLife, boolean administrator) {}
     private final UUID project, season;
     private final Path file;
     private Map<UUID,Life> lives;
@@ -86,14 +88,19 @@ public final class Spectator {
     public synchronized UUID open(Admission a,long now) {
         if(status(a,now).mode()!=Mode.LIMBO) throw new IllegalStateException("SPECTATOR_DENIED");
         closeFor(a.identity());
-        UUID session=UUID.randomUUID(); sessions.put(session,new Session(a.identity(),null)); return session;
+        UUID session=UUID.randomUUID(); sessions.put(session,new Session(a.identity(),null,false)); return session;
+    }
+    // Administrative observation never changes life state or grants additional admin capabilities.
+    public synchronized UUID openAdmin(Admission a,long now){
+        if(now<0 || !admitted(a) || !a.administrator())throw new IllegalStateException("ADMIN_SPECTATOR_DENIED");
+        closeFor(a.identity());UUID session=UUID.randomUUID();sessions.put(session,new Session(a.identity(),null,true));return session;
     }
     private void closeFor(Identity i){sessions.entrySet().removeIf(x->x.getValue().identity().equals(i));}
     public synchronized void close(UUID session){sessions.remove(session);}
     private Session valid(UUID id,Admission a,long now){
         Session s=sessions.get(id);
         if(s==null || a==null || !s.identity().equals(a.identity())) throw new IllegalStateException("SESSION_DENIED");
-        if(status(a,now).mode()!=Mode.LIMBO){sessions.remove(id);throw new IllegalStateException("SESSION_EXPIRED");}
+        if(s.administrator() ? now<0 || !admitted(a) || !a.administrator() : status(a,now).mode()!=Mode.LIMBO){sessions.remove(id);throw new IllegalStateException("SESSION_EXPIRED");}
         return s;
     }
     private List<Target> eligible(Collection<Target> roster,Identity viewer){
@@ -114,7 +121,7 @@ public final class Spectator {
     public synchronized Optional<View> select(UUID id,Admission a,long now,UUID requestedLife,Collection<Target> roster){
         Session s=valid(id,a,now);
         Optional<Target> t=eligible(roster,s.identity()).stream().filter(x->x.life().equals(requestedLife)).findFirst();
-        sessions.put(id,new Session(s.identity(),t.map(Target::life).orElse(null)));
+        sessions.put(id,new Session(s.identity(),t.map(Target::life).orElse(null),s.administrator()));
         return t.map(x->new View(x.life(),x.name()));
     }
     public synchronized Optional<View> current(UUID id,Admission a,long now,Collection<Target> roster){
@@ -124,7 +131,7 @@ public final class Spectator {
     public synchronized Optional<View> cycle(UUID id,Admission a,long now,int direction,Collection<Target> roster){
         if(direction!=1 && direction!=-1) throw new IllegalArgumentException("DIRECTION");
         Session s=valid(id,a,now); List<Target> list=eligible(roster,s.identity());
-        if(list.isEmpty()){sessions.put(id,new Session(s.identity(),null));return Optional.empty();}
+        if(list.isEmpty()){sessions.put(id,new Session(s.identity(),null,s.administrator()));return Optional.empty();}
         int index=-1;for(int n=0;n<list.size();n++)if(list.get(n).life().equals(s.selectedLife()))index=n;
         int next=index<0?(direction>0?0:list.size()-1):Math.floorMod(index+direction,list.size());
         return select(id,a,now,list.get(next).life(),roster);

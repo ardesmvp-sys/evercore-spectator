@@ -33,14 +33,16 @@ jobs:
           from pathlib import Path
           m=json.loads(Path('release-manifest.json').read_text())
           assert m['channel']=='lab' and m['productionReady'] is False and m['autoInstall'] is False
+          assert m.get('publicationAllowed', False) is True, 'Publication intentionally disabled'
           assert re.fullmatch(r'\d+\.\d+\.\d+-lab', m['version'])
           PY
       - name: Compile and run tests
         run: |
           mkdir -p build/test
-          javac -encoding UTF-8 -d build/test src/Spectator.java src/Diagnostics.java tests/SpectatorTest.java tests/ObserverTransportTest.java
+          javac -encoding UTF-8 -d build/test src/Spectator.java src/Diagnostics.java tests/SpectatorTest.java tests/ObserverTransportTest.java tests/AdminObserverTest.java
           java -cp build/test evercore.spectator.SpectatorTest build/logic-fixture
           java -cp build/test evercore.spectator.ObserverTransportTest build/transport-fixture
+          java -cp build/test evercore.spectator.AdminObserverTest build/admin-fixture
       - name: Package laboratory assets
         run: |
           mkdir -p build/core dist
@@ -53,7 +55,7 @@ jobs:
           m=json.loads(Path('release-manifest.json').read_text())
           v=m['version']; out=Path('dist')
           files=[Path(s.decode()) for s in subprocess.check_output(['git','ls-files','-z']).split(b'\0') if s]
-          roots={'src','tests','agent','agent-tests','world','world-tests','workshop'}
+          roots={'src','tests','agent','agent-tests','world','world-tests','bootstrap','bootstrap-tests','workshop'}
           top={'README.md','RELEASE-NOTES.md','.gitignore'}
           source=[p for p in files if p.parts[0] in roots or p.as_posix() in top or p.as_posix()=='.github/workflows/ci.yml']
           assert all(p.is_file() and not p.is_symlink() for p in source)

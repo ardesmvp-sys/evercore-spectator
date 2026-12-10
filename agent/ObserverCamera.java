@@ -13,7 +13,10 @@ public final class ObserverCamera {
  private final UUID session;
  private long generation;
  public ObserverCamera(Spectator rules,Admission a,long now){
-  this.rules=Objects.requireNonNull(rules);this.session=rules.open(a,now);
+  this(rules,a,now,false);
+ }
+ public ObserverCamera(Spectator rules,Admission a,long now,boolean adminMode){
+  this.rules=Objects.requireNonNull(rules);this.session=adminMode?rules.openAdmin(a,now):rules.open(a,now);
  }
  private static List<Target> targets(List<Scene> scenes){return scenes.stream().map(Scene::target).toList();}
  // All scenes and admissions supplied by trusted server adapter; serialized on server tick.

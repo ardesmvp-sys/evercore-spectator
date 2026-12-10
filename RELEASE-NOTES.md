@@ -1,11 +1,7 @@
-# v0.4.0-lab — Development Preview
-
-**Not ready for gameplay.** Do not install on production servers.
-
-- Workshop package for B42.20+ with UI presentation component; no automatic death screen override, network calls or game state mutation.
-- Lua compiler validation: both Lua scripts passed using the installed game's Kahlua compiler.
-- Existing Java prototype, agent diagnostics and observer world source included as source only.
-- Planned optional Viewpoint first-person and native isometric observation with a common server-side target filter.
-- All administrators excluded from direct target selection; live stream enforcement is not yet implemented.
-
-This release contains no original game or Viewpoint binaries, player databases, production credentials or save files.
+# v0.5.0-lab — Development Preview
+Not ready for gameplay or production installation.
+- Added separate admin-observer authorization in the isolated model.
+- Added a main-menu Java component installation notice and a ZombieBuddy-compatible bootstrap.
+- SHA-256 validated staging helper refuses missing or mismatched digest; no runtime is published or pinned.
+- 8 admin tests, 9 installation tests, 99 regression checks and 3 Lua compilation checks passed locally (119 total). Actual menu display, real admin panel switching, and native multiplayer rendering are not verified.
+- Workshop package contains only the bootstrap, not a functional native spectator runtime.
