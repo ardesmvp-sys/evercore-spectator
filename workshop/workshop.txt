@@ -2,9 +2,9 @@ version=1
 id=3853819476
 title=EVERCORE Spectator [Development Preview]
 description=Experimental independent Java Engine and Lua interface for Project Zomboid Build 42.
-description=0.6.1-lab: singleplayer Debug camera preview on your own character, Ctrl+Shift+F8 or right-click context menu. Viewpoint optional. No real death or cooldown.
+description=0.6.2-lab: persistent singleplayer Debug panel with Enter Spectator and Return to Normal. Existing player camera preview only.
 description=[url=https://github.com/ardesmvp-sys/evercore-spectator/raw/refs/heads/main/downloads/EVERCORE-SpectatorEngine-0.6.0-lab.jar]Download Java Engine (diagnostic lab build)[/url]
 description=[url=https://github.com/ardesmvp-sys/evercore-spectator]GitHub project and updates[/url]
-description=Native multiplayer spectator is not ready. Do not deploy on production servers.
+description=Native multiplayer spectator not ready. Do not deploy on production servers.
 tags=Build 42;Multiplayer
 visibility=private

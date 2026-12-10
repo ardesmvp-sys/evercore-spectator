@@ -14,7 +14,7 @@ public final class DebugSelfTest {
   run(t,env,"""
    function require(s) end
    Events={}
-   for _,n in ipairs({"OnTick","OnKeyPressed","OnFillWorldObjectContextMenu","OnPlayerDeath","OnMainMenuEnter","OnResetLua","OnDisconnect"}) do
+   for _,n in ipairs({"OnCreatePlayer","OnGameStart","OnTick","OnKeyPressed","OnFillWorldObjectContextMenu","OnPlayerDeath","OnMainMenuEnter","OnResetLua","OnDisconnect"}) do
      local e={};e.Add=function(f)e.callback=f end;Events[n]=e
    end
    time=1000;debug=true;client=false;server=false;ingame=true
@@ -29,7 +29,7 @@ public final class DebugSelfTest {
    function p:setBlockMovement(b) self.blocked=b end
    selfPlayer=p
    function getSpecificPlayer(n) return selfPlayer end
-   function getCore() return {getScreenWidth=function()return 1200 end,getScreenHeight=function()return 800 end} end
+   function getCore() return {getDebug=function()return debug end,getScreenWidth=function()return 1200 end,getScreenHeight=function()return 800 end} end
    Keyboard={KEY_F8=1,KEY_LCONTROL=2,KEY_RCONTROL=3,KEY_LSHIFT=4,KEY_RSHIFT=5,isKeyDown=function(k)return k==2 or k==4 end}
    ui={};ISPanel={}
    function ISPanel:derive(n)local c={};c.__index=c;setmetatable(c,{__index=self});return c end
@@ -56,29 +56,33 @@ public final class DebugSelfTest {
   try(var in=Files.newInputStream(Path.of(args[0]))){t.call(LuaCompiler.loadis(in,"debug",env),null,null,null);}
   Object result=run(t,env,"""
    local n=0
-   local function check(b)assert(b);n=n+1 end
-   debug=false;key();check(#ui==0 and not selfPlayer.blocked)
-   debug=true;client=true;key();check(#ui==0 and not selfPlayer.blocked)
-   client=false;server=true;key();check(#ui==0 and not selfPlayer.blocked)
-   server=false;ingame=false;key();check(#ui==0)
-   ingame=true;key();check(#ui==1 and selfPlayer.blocked)
+   local function check(b) assert(b);n=n+1 end
+   local function click(i)ui[1].children[i].click(ui[1])end
+   debug=false;Events.OnCreatePlayer.callback(0);step();check(#ui==0 and not selfPlayer.blocked)
+   debug=true;client=true;step();check(#ui==0 and not selfPlayer.blocked)
+   client=false;server=true;step();check(#ui==0 and not selfPlayer.blocked)
+   server=false;step();check(#ui==1 and not selfPlayer.blocked)
    local panel=ui[1];check(#panel.children==5)
-   panel.children[2].click();step();step();check(mode=="FIRST_PERSON" and cycles==1)
-   panel.children[1].click();step();step();step();check(mode=="ISOMETRIC" and cycles==3)
-   panel.children[2].click();step();step();check(mode=="FIRST_PERSON")
-   key();check(#ui==0 and not selfPlayer.blocked)
+   step();check(#ui==1 and ui[1]==panel)
+   click(1);check(selfPlayer.blocked and #ui==1)
+   click(3);step();step();check(mode=="FIRST_PERSON" and cycles==1)
+   click(2);step();step();step();check(mode=="ISOMETRIC" and cycles==3)
+   click(3);step();step();check(mode=="FIRST_PERSON")
+   click(1);check(#ui==1 and not selfPlayer.blocked)
    step();step();step();check(mode=="ISOMETRIC")
-   selfPlayer.blocked=true;key();key();check(selfPlayer.blocked and #ui==0)
-   selfPlayer.blocked=false;key();check(#ui==1 and selfPlayer.blocked)
+   selfPlayer.blocked=true;click(1);click(1);check(selfPlayer.blocked and #ui==1)
+   selfPlayer.blocked=false;click(1);check(selfPlayer.blocked)
    Events.OnPlayerDeath.callback();check(#ui==0 and not selfPlayer.blocked)
-   key();client=true;step();check(#ui==0 and not selfPlayer.blocked)
-   client=false;key();Events.OnResetLua.callback();check(#ui==0 and not selfPlayer.blocked)
-   Viewpoint=nil;key();check(#ui==1)
-   ui[1].children[2].click();step();check(#ui==1 and cycles==6)
-   key();check(#ui==0 and not selfPlayer.blocked)
+   Events.OnGameStart.callback();check(#ui==1 and not selfPlayer.blocked)
+   click(1);client=true;step();check(#ui==0 and not selfPlayer.blocked)
+   client=false;Events.OnResetLua.callback();step();check(#ui==0)
+   Events.OnGameStart.callback();Viewpoint=nil;click(1);check(#ui==1 and selfPlayer.blocked)
+   click(3);step();check(#ui==1 and cycles==6)
+   click(1);check(#ui==1 and not selfPlayer.blocked)
+   Events.OnMainMenuEnter.callback();check(#ui==0)
    return n
    """);
-  if(!(result instanceof Number)||((Number)result).intValue()!=19)throw new AssertionError("Unexpected "+result);
-  System.out.println("DEBUG_SELF_TESTS=19/19; SYNTHETIC_GAME_UI_AND_VIEWPOINT; NATIVE_RENDER_NOT_TESTED");
+  if(!(result instanceof Number)||((Number)result).intValue()!=22)throw new AssertionError("Unexpected "+result);
+  System.out.println("DEBUG_SELF_TESTS=22/22; SYNTHETIC_GAME_UI_AND_VIEWPOINT; NATIVE_RENDER_NOT_TESTED");
  }
 }
