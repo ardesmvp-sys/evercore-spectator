@@ -1,7 +1,6 @@
-# v0.5.0-lab — Development Preview
-Not ready for gameplay or production installation.
-- Added separate admin-observer authorization in the isolated model.
-- Added a main-menu Java component installation notice and a ZombieBuddy-compatible bootstrap.
-- SHA-256 validated staging helper refuses missing or mismatched digest; no runtime is published or pinned.
-- 8 admin tests, 9 installation tests, 99 regression checks and 3 Lua compilation checks passed locally (119 total). Actual menu display, real admin panel switching, and native multiplayer rendering are not verified.
-- Workshop package contains only the bootstrap, not a functional native spectator runtime.
+# v0.5.1-lab
+
+- Main-menu notice attaches to the initialized MainScreen after UI draw, including after Lua reload.
+- Direct GitHub Releases button and URL in mod metadata and Workshop description.
+- 12 menu lifecycle fixture checks and three Lua compiler checks passed. Actual in-game visual verification pending.
+- Bootstrap remains 0.5.0-lab. No downloadable native runtime yet. Publication and automatic installation disabled.

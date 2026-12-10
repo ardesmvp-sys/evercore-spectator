@@ -1,10 +1,11 @@
 name=EVERCORE Spectator [Development Preview]
 id=EVERCORESpectator
-modversion=0.5.0-lab
+modversion=0.5.1-lab
 versionMin=42.20
 poster=poster.png
 icon=icon.png
-description=Development preview. Bootstrap notification and diagnostic UI only; native spectator networking and rendering are not yet available. No live gameplay changes.
+url=https://github.com/ardesmvp-sys/evercore-spectator/releases
+description=Development preview. Java component updates: https://github.com/ardesmvp-sys/evercore-spectator/releases . Native spectator gameplay is not available yet.
 author=EVERCORE
 require=\ZombieBuddy
 javaJarFile=media/java/EVERCORE-SpectatorBootstrap.jar

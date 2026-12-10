@@ -1,7 +1,9 @@
 version=1
+id=3853819476
 title=EVERCORE Spectator [Development Preview]
 description=Experimental one-life spectator module for Project Zomboid Build 42.
-description=Development preview only. Includes Java bootstrap status and installation notification. Live spectator mode is not available yet. Do not deploy on production servers.
-description=Planned native isometric and Viewpoint first-person camera; no physical ghost; administrators excluded from player observation. Separate administrator spectator mode planned.
+description=Development preview only. Live spectator mode is not available yet. Do not deploy on production servers.
+description=[url=https://github.com/ardesmvp-sys/evercore-spectator/releases]Java component / Updates (GitHub Releases)[/url]
+description=0.5.1-lab: fixed main-menu notice after mod reload and added direct update link.
 tags=Build 42;Multiplayer
 visibility=private
