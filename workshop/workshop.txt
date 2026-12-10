@@ -1,9 +1,9 @@
 version=1
 id=3853819476
 title=EVERCORE Spectator [Development Preview]
-description=Experimental one-life spectator module for Project Zomboid Build 42.
-description=Development preview only. Live spectator mode is not available yet. Do not deploy on production servers.
-description=[url=https://github.com/ardesmvp-sys/evercore-spectator/releases]Java component / Updates (GitHub Releases)[/url]
-description=0.5.1-lab: fixed main-menu notice after mod reload and added direct update link.
+description=Experimental independent Java Engine and Lua interface for Project Zomboid Build 42.
+description=[url=https://github.com/ardesmvp-sys/evercore-spectator/raw/refs/heads/main/downloads/EVERCORE-SpectatorEngine-0.6.0-lab.jar]Download Java Engine (diagnostic lab build)[/url]
+description=[url=https://github.com/ardesmvp-sys/evercore-spectator]GitHub project and updates[/url]
+description=Native spectator gameplay is not ready. Do not deploy on production servers.
 tags=Build 42;Multiplayer
 visibility=private

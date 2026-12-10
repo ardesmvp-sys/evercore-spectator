@@ -1,8 +1,7 @@
 {
   "schema": 1,
-  "version": "0.5.1-lab",
+  "version": "0.6.0-lab",
   "channel": "lab",
-  "minGameVersion": "42.20",
   "productionReady": false,
   "autoInstall": false,
   "publicationAllowed": false,
@@ -10,12 +9,17 @@
   "githubReleasePublished": false,
   "assets": [
     {
-      "file": "EVERCORE-Spectator-0.5.1-lab-workshop.zip",
-      "sha256": "4f0ca7133ff193f3fc6e0067776344f45ac2bccce572eb29b16bdffb8ce75759"
+      "file": "EVERCORE-SpectatorEngine-0.6.0-lab.jar",
+      "url": "https://github.com/ardesmvp-sys/evercore-spectator/raw/refs/heads/main/downloads/EVERCORE-SpectatorEngine-0.6.0-lab.jar",
+      "size": 40291,
+      "sha256": "d58c65213580f90673528b9a1c3b9375bc4bb54063614bab855c578bddab7ae6"
     }
   ],
   "verification": {
-    "menuLifecycle": 12,
+    "realServerBoot": "passed",
+    "loopbackOnly": true,
+    "clientClassLinkage": 5,
+    "menuLifecycle": 15,
     "luaCompile": 3,
     "nativeCamera": "not_implemented"
   }

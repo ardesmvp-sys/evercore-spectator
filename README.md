@@ -1,16 +1,9 @@
-# EVERCORE Spectator — Development Preview
+# EVERCORE Spectator — 0.6.0-lab
 
-Version 0.5.0-lab. Independent optional module for Project Zomboid Build 42. **Not a playable spectator mod yet.**
+Separate Java Engine and Steam Workshop UI. **Diagnostic build only, not a playable spectator.**
 
-## Implemented
-Server-side one-life state model (168 hours), target selection excluding administrators, separate authorized admin-observation sessions that do not mutate a life, world snapshot model, optional Viewpoint mode API adapter, isolated instrumentation diagnostics, and Lua main-menu installation notice.
+[Download the Java Engine diagnostic JAR](https://github.com/ardesmvp-sys/evercore-spectator/raw/refs/heads/main/downloads/EVERCORE-SpectatorEngine-0.6.0-lab.jar)
 
-The Workshop preview includes a small Java bootstrap for ZombieBuddy. It never executes a downloaded JAR. Runtime staging requires an exact SHA-256 digest embedded in a reviewed build; this version has no pinned live runtime and refuses downloads. The normal ZombieBuddy approval process remains unchanged. The UI can open the project's Releases page.
+The standalone Engine has a manifest main class and a premain agent; separate server/client entrypoints. The server entrypoint actually boots B42 only on the closed lab instance with dedicated cache and loopback. The client entrypoint verifies linkage of five native game classes without starting gameplay. The agent observes class loads; it does not modify native bytecode. The original game/PZO/Viewpoint binaries are not included. No ZombieBuddy dependency for the Workshop UI.
 
-## Remaining
-Actual native bodyless multiplayer connection, independent chunk streaming, native isometric and Viewpoint rendering, authoritative permission integration, administrator UI switching in-game, and full multiplayer testing. Do not deploy to a production game or server. No ghost fallback, no free camera, no additional admin rights.
-
-## Tests and updates
-Run standalone Java core tests with JDK 17+. Game and Viewpoint integration checks require locally installed archives, not redistributed here. All fixture identities are synthetic. Test builds are disabled for automatic installation. No runtime release is ready. Steam Workshop package is private/unpublished until acceptance testing.
-
-No player data, credentials, server saves, original game binaries or third-party Viewpoint binaries included.
+The module still requires native bodyless connection, server authorization/streaming, camera rendering for both viewpoints, admin UI integration and a verified installer. Do not deploy on production servers. Auto-install disabled. No GitHub Release published; the diagnostic JAR is a direct repository asset.

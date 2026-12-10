@@ -19,6 +19,10 @@ public final class MenuLifecycleTest {
      local e={}; e.Add=function(f) e.callback=f end; Events[n]=e
    end
    function openUrl(url) opened=url end
+   Clipboard={setClipboard=function(url) copied=url end}
+   ui={}
+   function isSteamOverlayEnabled() return overlay==true end
+   function activateSteamOverlayToWebPage(url) overlayOpened=url end
    ingame=false
    function isIngameState() return ingame end
    ISPanel={}
@@ -32,6 +36,10 @@ public final class MenuLifecycleTest {
    function ISPanel:getWidth() return self.width end
    function ISPanel:getHeight() return self.height end
    function ISPanel:bringToTop() end
+   function ISPanel:setWantMouseEvents(v) self.mouse=v end
+   function ISPanel:setAlwaysOnTop(v) self.top=v end
+   function ISPanel:addToUIManager() ui[#ui+1]=self;self:createChildren() end
+   function ISPanel:removeFromUIManager() for i,v in ipairs(ui) do if v==self then table.remove(ui,i);break end end end
    function ISPanel:addChild(c) self.children[#self.children+1]=c;if c.createChildren then c:createChildren() end end
    function ISPanel:removeChild(c) for i,v in ipairs(self.children) do if v==c then table.remove(self.children,i);break end end end
    ISButton=ISPanel:derive("button")
@@ -46,21 +54,25 @@ public final class MenuLifecycleTest {
    local n=0
    local function check(b) assert(b);n=n+1 end
    local post=Events.OnPostUIDraw.callback
-   Events.OnMainMenuEnter.callback(); post(); check(MainScreen.instance==nil)
-   local s=makeScreen();MainScreen.instance=s;s.bottomPanel.visible=false;post();check(#s.children==0)
-   s.bottomPanel.visible=true;post();check(#s.children==1)
-   post();check(#s.children==1)
-   local v=s.children[1];check(#v.children==2)
-   v.children[1].click();check(opened=="https://github.com/ardesmvp-sys/evercore-spectator/releases")
-   v.children[2].click(v);post();check(v.visible==false and #s.children==1)
-   Events.OnResetLua.callback("modsChanged");post();check(#s.children==1 and s.children[1]~=v)
-   s.bottomPanel.visible=false;post();check(s.children[1].visible==false)
-   s.bottomPanel.visible=true;post();check(s.children[1].visible==true)
-   ingame=true;local s2=makeScreen();MainScreen.instance=s2;post();check(#s2.children==0)
-   ingame=false;post();check(#s2.children==1)
+   local direct="https://github.com/ardesmvp-sys/evercore-spectator/raw/refs/heads/main/downloads/EVERCORE-SpectatorEngine-0.6.0-lab.jar"
+   Events.OnMainMenuEnter.callback(); post(); check(#ui==0)
+   local s=makeScreen();MainScreen.instance=s;s.bottomPanel.visible=false;post();check(#ui==0)
+   s.bottomPanel.visible=true;post();check(#ui==1)
+   post();check(#ui==1)
+   local v=ui[1];check(#v.children==4 and v.mouse and v.top)
+   v.children[1].click();check(opened==direct)
+   overlay=true;v.children[1].click();check(overlayOpened==direct);overlay=false
+   v.children[2].click(v);check(copied==direct)
+   v.children[3].click();check(opened=="https://github.com/ardesmvp-sys/evercore-spectator")
+   v.children[4].click(v);post();check(v.visible==false and #ui==1)
+   Events.OnResetLua.callback("modsChanged");post();check(#ui==1 and ui[1]~=v)
+   s.bottomPanel.visible=false;post();check(ui[1].visible==false)
+   s.bottomPanel.visible=true;post();check(ui[1].visible==true)
+   ingame=true;post();check(#ui==0)
+   ingame=false;local s2=makeScreen();MainScreen.instance=s2;post();check(#ui==1)
    return n
    """);
-  if(!(result instanceof Number)||((Number)result).intValue()!=12)throw new AssertionError("Unexpected "+result);
-  System.out.println("MENU_LIFECYCLE_TESTS=12/12; SYNTHETIC_UI; NO_GAME_RENDER");
+  if(!(result instanceof Number)||((Number)result).intValue()!=15)throw new AssertionError("Unexpected "+result);
+  System.out.println("MENU_LIFECYCLE_TESTS=15/15; SYNTHETIC_UI; NO_GAME_RENDER");
  }
 }

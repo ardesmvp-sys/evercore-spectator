@@ -1,12 +1,9 @@
 name=EVERCORE Spectator [Development Preview]
 id=EVERCORESpectator
-modversion=0.5.1-lab
+modversion=0.6.0-lab
 versionMin=42.20
 poster=poster.png
 icon=icon.png
-url=https://github.com/ardesmvp-sys/evercore-spectator/releases
-description=Development preview. Java component updates: https://github.com/ardesmvp-sys/evercore-spectator/releases . Native spectator gameplay is not available yet.
+url=https://github.com/ardesmvp-sys/evercore-spectator
+description=Separate Java Engine diagnostic build: https://github.com/ardesmvp-sys/evercore-spectator/raw/refs/heads/main/downloads/EVERCORE-SpectatorEngine-0.6.0-lab.jar . Native spectator gameplay is not available yet.
 author=EVERCORE
-require=\ZombieBuddy
-javaJarFile=media/java/EVERCORE-SpectatorBootstrap.jar
-javaPkgName=evercore.spectator.bootstrap
